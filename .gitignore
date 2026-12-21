@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.pt
+*.bin
+*.safetensors
+*.faiss
+*.index
+.cache/
+data/raw/
+
+.idea/
+shared/data/*.gz
+results/

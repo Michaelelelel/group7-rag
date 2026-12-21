@@ -1,0 +1,16 @@
+{
+  "rag": {
+    "id": "facebook/rag-sequence-nq",
+    "revision": "c0d9c6ceda8a69c78091abb7aa734a97b75b89fd"
+  },
+  "passage_encoder": {
+    "id": "facebook/dpr-ctx_encoder-multiset-base",
+    "revision": "fdb3d46584386d2f20aa00724ae31cebc348d16b"
+  },
+  "controller": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "generation": {"num_beams": 3, "max_length": 20, "do_sample": false},
+  "retrieval": {"metric": "inner_product", "default_k": 3}
+}
