@@ -11,6 +11,20 @@
     "id": "Qwen/Qwen2.5-7B-Instruct",
     "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
   },
-  "generation": {"num_beams": 3, "max_length": 20, "do_sample": false},
-  "retrieval": {"metric": "inner_product", "default_k": 3}
+  "generation": {
+    "num_beams": 3,
+    "max_length": 20,
+    "do_sample": false
+  },
+  "retrieval": {
+    "metric": "inner_product",
+    "k": 5,
+    "nprobe": 64
+  },
+  "wiki": {
+    "id": "facebook/wiki_dpr",
+    "revision": "0ae2454140a2d6864475c83f26e6dc9cd4ab9ce4",
+    "passages": "data/psgs_w100/multiset/*.parquet",
+    "index": "index/psgs_w100.multiset.IVF4096_HNSW128_PQ128-IP-train.faiss"
+  }
 }

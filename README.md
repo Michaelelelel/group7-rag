@@ -1,28 +1,21 @@
-# Group 7 · When does better evidence improve BART’s answers?
+# Group 7 · Retrieval-Augmented Generation
 
-[Paper](https://arxiv.org/abs/2005.11401) · [Data and citations](shared/README.md) · [Model revisions](shared/models.json) · [Slide template](presentation/Group-7-RAG.pptx)
+[Paper](https://arxiv.org/abs/2005.11401) · [Questions](shared/questions.jsonl) · [Models](shared/models.json) · [Sources](shared/sources.json) · [Slides](presentation/Group-7-RAG.pptx)
 
-**Start independently.** Write your experiment in your folder. Click your name for the checklist. The guides supersede the draft slide labels.
-
-| Owner | Question | Slides |
+| Owner | Experiment | Metrics |
 |---|---|---|
-| [Max Lindenberger](01-baseline/) | What can BART answer from memory? | 1–3 |
-| [Krist Nikolli](02-rag/) | Does retrieving more evidence help? | 4–5 |
-| [Michael Hagmann](03-index-swap/) | Can we update knowledge without retraining? | 6–7 |
-| [Max Stolba](04-agent/) | Can an agent find better evidence? | 8–9 |
+| [Max Lindenberger](01-baseline/) | BART, question only | Exact match |
+| [Krist Nikolli](02-rag/) | RAG, five Wikipedia passages | Exact match, gains and losses vs. BART |
+| [Michael Hagmann](03-index-swap/) | RAG, old vs. updated vs. conflicting evidence | Correct switches, newer answer rate |
+| [Max Stolba](04-agent/) | Fixed search vs. optional second search | Exact match, searches and time per question |
 
-## Shared setup
+## Shared settings
 
-- **Data** · [50 questions](shared/data/questions.jsonl) and [500 Wikipedia passages](shared/data/passages.jsonl). Use the first five questions to debug. Keep all 50 for reporting. Only Michael needs separate dated questions.
-- **Model** · Frozen `facebook/rag-sequence-nq`. BART always answers. Parts 2–4 use the checkpoint’s question encoder, `facebook/dpr-ctx_encoder-multiset-base` and exact inner-product search. Max Stolba adds Qwen for search decisions only.
-- **Results** · Save one JSONL per condition with `id`, `prediction`, ranked `passage_ids`, `seconds` and `searches`. Keep failed IDs with empty predictions. Commit code, run command, results and one limitation.
+- All parts use frozen `facebook/rag-sequence-nq`. BART generates answers with 3 beams, maximum length 20 and sampling off.
+- Parts 1, 2 and 4 use the same 200 Natural Questions test IDs. Use accepted answers only for scoring.
+- Parts 2 and 4 share the compressed `facebook/wiki_dpr` multiset index. Retrieve five passages by inner product with `nprobe=64`.
+- Save one JSONL per condition with `id`, `prediction`, `passage_ids`, `searches` and `seconds`. Score empty predictions as misses.
 
-## Deadlines
-
-| By | Deliver |
-|---|---|
-| 28 Dec | Run a pilot and freeze settings. Michael verifies dated sources. |
-| 8 Jan | Finish results and slides. Max L. sends predictions to Krist for paired analysis. |
-| 14 Jan | Review in pairs 1↔2 and 3↔4. Rehearse 5 minutes each plus 15 minutes of discussion. |
-
-Max L. assembles slides 1–9. Michael checks the public repo link and submission. Max Stolba closes with the four findings.
+```bash
+python3 shared/score.py shared/questions.jsonl 01-baseline/predictions.jsonl
+```

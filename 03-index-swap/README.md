@@ -1,16 +1,13 @@
-# Michael Hagmann · Changing evidence
+# Michael Hagmann · Index swap · Slides 6–7
 
-[Shared setup and sources](../shared/) · Slides 6–7 · Start now
+- Select ten changed facts. Save each question, both dated passages, source URLs and accepted answers.
+- Encode titles and texts with `facebook/dpr-ctx_encoder-multiset-base`. Build three small indexes with identical distractors.
 
-1. Choose ten documented changes before testing. For each, save one fixed question, old and new accepted answers, two parallel dated passages, source URLs and publication dates. Ask for the latest fact in the supplied records. Check the background for conflicting evidence.
-2. Keep DPR, RAG-Sequence, k = 2 and the same 500 background passages fixed. Re-encode changed passages.
-
-| Index | Added evidence | Expected answer |
+| Index | Evidence | Expected answer |
 |---|---|---|
-| A · 510 passages | Ten old records | Old |
-| B · 510 passages | Ten replacements | New |
-| C · 520 passages | Both sets | New |
+| A | Old | Old |
+| B | Updated | New |
+| C | Both | New |
 
-3. Count correct A→B switches out of ten. For C report both versions retrieved out of ten, then newer answer chosen among those cases. Show one trace. RAG scores each passage separately.
-
-Cite [3, §4.5](../shared/#cite-on-slides) and the dated sources. These ten questions measure updates separately from QA accuracy. Exclude fictional pilots.
+- Run each question against A, B and C with [RAG-Sequence](../shared/models.json) and k = 2.
+- Report correct A→B switches out of ten. For C, count cases with both versions retrieved and the fraction of those yielding the newer answer.

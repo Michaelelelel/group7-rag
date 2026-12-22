@@ -1,9 +1,5 @@
-# Max Stolba · Adaptive retrieval
+# Max Stolba · Adaptive retrieval · Slides 8–9
 
-[Shared setup and sources](../shared/) · Slides 8–9 · Start now
-
-1. Run fixed RAG-Sequence with k = 3 on the shared 50 questions and 500 passages.
-2. Repeat with `Qwen/Qwen2.5-7B-Instruct` choosing STOP or one rewritten search after seeing the first hits. Search the same index. BART answers the original question from the last three hits. Log the decision, query, evidence IDs and total time.
-3. Compare exact match, paired gains/losses, search count and time. Show one trace. Keep live web access for discussion so source access stays constant.
-
-Cite [1–3, 5–6](../shared/#cite-on-slides). Update slide 8 to match the local test. Only the conclusion waits for everyone’s findings.
+- Use Krist’s [Wikipedia index and settings](../shared/models.json) for all 200 questions.
+- Compare one search with an optional second search. After five hits, `Qwen/Qwen2.5-7B-Instruct` chooses STOP or rewrites the query.
+- BART answers the original question using the final five hits. Report normalized exact match, mean searches and mean seconds per question.
