@@ -1,4 +1,4 @@
-# Max Tu · Adaptive retrieval
+# Max Stolba · Adaptive retrieval
 
 [Shared setup and sources](../shared/) · Slides 8–9 · Start now
 
