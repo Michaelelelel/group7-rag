@@ -5,9 +5,31 @@
 | Who | Experiment | Needs |
 |---|---|---|
 | [Max Lindenberger](01-baseline/) | BART with the question alone | Shared questions |
-| [Krist Nikolli](02-rag/) | RAG with 5 vs. 50 passages | Wikipedia and Max Lindenberger’s predictions for comparison |
+| [Krist Nikolli](02-rag/) | RAG with 5 vs. 50 passages | 2018 Wikipedia |
 | [Michael Hagmann](03-index-swap/) | Same questions against 2016 and 2018 Wikipedia | Two dated indexes and leadership questions |
-| [Max Stolba](04-agent/) | One search vs. an optional second search | Same Wikipedia files as Krist |
+| [Max Stolba](04-agent/) | One search vs. an optional second search | 2018 Wikipedia |
+
+## Shared code
+
+Parts 2–4 use [rag.py](shared/rag.py). Run from the project root on JaaS with Python 3.11.
+
+```bash
+python -m pip install -r shared/requirements.txt
+python shared/download_wiki.py
+python shared/rag.py
+```
+
+Download once per cache (88 GB). Skip the download if you have the files. The last command tests one question with five passages using the local Hugging Face cache.
+
+```python
+from shared.rag import load_model, load_wiki, search, answer
+
+model, dpr, bart = load_model()
+wiki = load_wiki()  # Or load_wiki("/path/to/shared/snapshot")
+question = "Who wrote Les Misérables?"
+hits = search(question, 5, model, dpr, wiki)
+print(answer(question, hits, model, bart))
+```
 
 ## Questions
 

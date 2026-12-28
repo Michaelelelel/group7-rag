@@ -1,0 +1,2 @@
+Max L. — Run the RAG checkpoint’s BART generator on the 200 questions alone.
+No Wikipedia download or retrieval. Send predictions.jsonl to Krist.

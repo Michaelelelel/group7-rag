@@ -1,3 +1,7 @@
 faiss-cpu
 numpy
 huggingface-hub
+torch==2.6.0; sys_platform == "darwin"
+torch>=2.6,<3; sys_platform != "darwin"
+transformers==4.52.4
+pyarrow

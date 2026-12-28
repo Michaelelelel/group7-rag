@@ -1,0 +1,2 @@
+Krist — Use shared/rag.py to compare 5 vs. 50 passages on the 200 questions.
+Measure accuracy, answer coverage and time. Only the baseline comparison needs Max L.’s results.

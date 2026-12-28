@@ -1,0 +1,2 @@
+Max S. — Use shared/rag.py for both runs. Build the stop/rewrite decision yourself.
+Search again only on rewrite. Always pass the original question to answer().
