@@ -1,0 +1,10 @@
+From the project root on JaaS (Python 3.11)
+python -m pip install -r shared/requirements.txt
+
+Parts 2–4 only
+python shared/download_wiki.py   # Skip if already cached (88 GB)
+python shared/rag.py             # Test one question
+
+Use the frozen checkpoint in shared/models.json. Generate greedily with 1 beam, no sampling and max_length=50.
+Parts 1, 2 and 4 use all 200 rows in shared/questions.jsonl. Keep answers for scoring only.
+Use normalized exact match from shared/score.py. Tune on separate examples.

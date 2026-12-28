@@ -1,2 +1,4 @@
-Max L. — Run the RAG checkpoint’s BART generator on the 200 questions alone.
-No Wikipedia download or retrieval. Send predictions.jsonl to Krist.
+Max L. — Use the BART tokenizer and model.generator from shared/rag.py.
+Pass the raw question only and use the generation settings in shared/models.json. Skip Wikipedia.
+Send Krist predictions.jsonl with one row per question containing id and prediction.
+Score from the project root with python shared/score.py 01-baseline/predictions.jsonl

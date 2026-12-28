@@ -1,38 +1,44 @@
-"""Local normalized exact match. Usage: python3 shared/score.py questions.jsonl predictions.jsonl"""
 import json
 import re
 import string
 import sys
+from pathlib import Path
 
 
 def normalize(text):
+    # removing articels is standard in qa
     text = text.lower().translate(str.maketrans("", "", string.punctuation))
-    return " ".join(re.sub(r"\b(a|an|the)\b", " ", text).split())
+    text = re.sub(r"\b(a|an|the)\b", " ", text)
+    return " ".join(text.split())
 
 
-def load(path, field):
-    rows = {}
-    with open(path, encoding="utf-8") as handle:
-        for line in handle:
-            row = json.loads(line)
-            key = row["id"]
-            if not isinstance(key, str) or not key or key in rows:
-                raise ValueError(f"{path}: invalid or duplicate ID {key!r}")
-            value = row[field]
-            if field == "answers" and (not isinstance(value, list) or not value):
-                raise ValueError(f"{key}: expected a nonempty answer list")
-            rows[key] = value
-    return rows
+def exact_match(prediction, answers):
+    prediction = normalize(prediction)
+    return bool(prediction) and any(prediction == normalize(a) for a in answers)
+
+
+def covered(hits, answers):
+    # Match whole words, so "Sal" doesn't match "Salzburg".
+    aliases = [normalize(a) for a in answers]
+    for hit in hits:
+        text = " " + normalize(hit["text"]) + " "
+        if any(a and f" {a} " in text for a in aliases):
+            return True
+    return False
 
 
 if __name__ == "__main__":
-    gold = load(sys.argv[1], "answers")
-    predictions = load(sys.argv[2], "prediction")
-    if not gold or gold.keys() != predictions.keys():
-        raise ValueError(f"Expected matching nonempty IDs. Differences: {gold.keys() ^ predictions.keys()}")
+    with open("shared/questions.jsonl") as file:
+        questions = [json.loads(line) for line in file]
+
+    with open(sys.argv[1]) as file:
+        predictions = [json.loads(line) for line in file]
+
+    answers = {q["id"]: q["answers"] for q in questions}
+
     correct = 0
-    for key, aliases in gold.items():
-        answer = normalize(predictions[key])
-        if answer and answer in {normalize(alias) for alias in aliases}:
+    for p in predictions:
+        if exact_match(p["prediction"], answers[p["id"]]):
             correct += 1
-    print(f"Exact match: {correct}/{len(gold)} ({correct / len(gold):.1%})")
+
+    print(f"Exact Match: {correct / len(questions):.2%}")

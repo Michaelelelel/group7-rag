@@ -1,2 +1,3 @@
-Krist — Use shared/rag.py to compare 5 vs. 50 passages on the 200 questions.
-Measure accuracy, answer coverage and time. Only the baseline comparison needs Max L.’s results.
+Krist — Use shared/rag.py with the 2018 multiset index and nprobe=64.
+Compare k=5 and k=50 on the same 200 questions. Change only k.
+Save id and prediction as JSONL for each run. Match Max L.’s predictions by id for the final comparison.

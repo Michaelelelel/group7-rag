@@ -1,0 +1,6 @@
+Michael — Choose offices where the holder changed between December 2016 and December 2018.
+Record both answers and dated sources before testing. Ask “Who is {position}?” in both runs.
+Build the 2016 index with disjoint 100-word passages and the DPR encoder in shared/models.json.
+Keep Parquet title and text in FAISS row order across sorted files.
+Use load_index() for 2016 and load_wiki() for 2018. Keep k=50 and nprobe=64.
+Score against each year’s answers separately from the 200-question results.

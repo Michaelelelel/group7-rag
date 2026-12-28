@@ -1,2 +1,4 @@
-Max S. — Use shared/rag.py for both runs. Build the stop/rewrite decision yourself.
-Search again only on rewrite. Always pass the original question to answer().
+Max S. — Use shared/rag.py and the 2018 index with k=5 for both runs.
+Compare one search with an optional second search. Use the Qwen controller in shared/models.json.
+If Qwen rewrites the query, replace the first five hits with the new five.
+Always pass the original question to answer().
