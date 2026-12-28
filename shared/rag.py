@@ -52,7 +52,7 @@ def load_wiki(folder=None):
 def search(query, k, model, dpr, corpus):
     index, groups = corpus
     tokens = dpr(query, return_tensors="pt").to(model.device)
-    vector = model.question_encoder(**tokens).pooler_output
+    vector = model.question_encoder(**tokens)[0]
     scores, rows = index.search(vector.float().cpu().numpy(), k)
 
     hits = []
