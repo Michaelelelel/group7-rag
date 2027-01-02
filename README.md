@@ -4,7 +4,7 @@ How does access to Wikipedia affect a model’s answers? We study retrieval dept
 
 | Experiment | Author | Comparison |
 |---|---|---|
-| [BART baseline](01-baseline/) | Max Lindenberger | The generator answers without Wikipedia |
+| [BART baseline](01-baseline/) | Max Landenberger | The generator answers without Wikipedia |
 | [Wikipedia retrieval](02-rag/) | Krist Nikolli | 5 vs. 50 passages and the baseline |
 | [Index swap](03-index-swap/) | Michael Hagmann | December 2016 vs. December 2018 |
 | [Adaptive retrieval](04-agent/) | Max Stolba | One search vs. an optional second search |
